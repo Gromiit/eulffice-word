@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const E = root.EulfficeEngine;
-  const S = root.EulfficeSettings = root.EulfficeSettings || { mapFonts: true, scale: 1 };
+  const S = root.EulfficeSettings = root.EulfficeSettings || { mapFonts: true, scale: 1, cellLine: 1 };
 
   const hex2 = (c) => '#' + c.map(x => Math.max(0, Math.min(255, x | 0)).toString(16).padStart(2, '0')).join('').toUpperCase();
   function mapFont(name) {
@@ -18,7 +18,7 @@
 
   // ---------- 1) 양식 넣기 ----------
   async function insertOps(ops) {
-    const out = E.render(ops, { mapFonts: S.mapFonts, scale: S.scale });
+    const out = E.render(ops, { mapFonts: S.mapFonts, scale: S.scale, cellLine: S.cellLine });
     await Word.run(async (ctx) => {
       let sel = ctx.document.getSelection();
       sel.load('isEmpty');
@@ -266,7 +266,7 @@
         const ops = [['P', '기본글자'], ['P', '폰트', b.font], ['P', '글자크기', b.size], ['P', '줄간격', b.line], ['P', '문단위', b.before], ['P', '내어쓰기', b.indent]];
         if (b.bold) ops.push(['P', '진하게']);
         ops.push(['P', '문장', b.prefix]);
-        const out = E.render(ops, { mapFonts: S.mapFonts, scale: S.scale });
+        const out = E.render(ops, { mapFonts: S.mapFonts, scale: S.scale, cellLine: S.cellLine });
         const r = sel.insertOoxml(E.pkg(out.body), 'Replace'); r.select('End');
         await ctx.sync(); return;
       }

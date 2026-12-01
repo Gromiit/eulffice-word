@@ -14,6 +14,7 @@
   const store = { get(k, d) { try { const v = localStorage.getItem('eulffice.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('eulffice.' + k, JSON.stringify(v)); } catch (e) { /* 무시 */ } } };
   EulfficeSettings.mapFonts = store.get('mapFonts', true);
   EulfficeSettings.scale = store.get('scale', 1);
+  EulfficeSettings.cellLine = store.get('cellLine', 1);
 
   let toastT;
   function toast(msg, err) {
@@ -197,9 +198,12 @@
       c1.addEventListener('change', () => { EulfficeSettings.mapFonts = c1.checked; store.set('mapFonts', c1.checked); toast('저장했어요'); });
       const sc = h('select', {}, [[1, '100% (A4, 좌우 여백 20mm 기준)'], [0.9, '90%'], [0.8, '80% (Word 기본 여백)']].map(([v, l]) => h('option', { value: v }, l)));
       sc.value = String(EulfficeSettings.scale); sc.addEventListener('change', () => { EulfficeSettings.scale = Number(sc.value); store.set('scale', EulfficeSettings.scale); toast('저장했어요'); });
+      const cl = h('select', {}, [[1, '1.0 (칸 아래 여백 없음)'], [1.15, '1.15'], [0, '원래 양식대로 (160%)']].map(([v, l]) => h('option', { value: v }, l)));
+      cl.value = String(EulfficeSettings.cellLine); cl.addEventListener('change', () => { EulfficeSettings.cellLine = Number(cl.value); store.set('cellLine', EulfficeSettings.cellLine); toast('저장했어요. 다음에 넣는 양식부터 적용돼요'); });
       return [h('div', { class: 'box' },
         h('label', { class: 'opt' }, c1, h('span', {}, h('b', {}, 'Mac 글꼴로 바꾸기'), h('br'), '휴먼명조·HY헤드라인M 같은 한글(HWP) 글꼴을 Mac에 있는 AppleMyungjo·Apple SD Gothic Neo로 바꿔 넣습니다. HWP 글꼴을 설치했다면 끄세요.')),
         h('div', { class: 'row' }, h('b', {}, '표 너비'), sc),
+        h('div', { class: 'row' }, h('b', {}, '표 칸 줄간격'), cl),
         h('p', { class: 'hint' }, '을피스 양식은 A4에 좌우 여백 20mm(본문 폭 170mm)를 기준으로 그려져 있습니다. 함께 드린 ‘을피스 A4 기본.dotx’로 새 문서를 만들면 100%로 딱 맞습니다.')),
         h('div', { class: 'box' }, h('b', {}, '이 추가 기능에 대해'),
           h('p', { class: 'hint' }, `을피스(HWP용) 프로그램을 실행하지 않고 내부 구조만 읽어서, 한글에 내리던 명령을 Word 표·문단으로 다시 그린 것입니다. 양식 ${FORMS.filter(f => f.kind === 'insert').length}개, 서식 버튼 ${FORMS.filter(f => f.kind === 'format').length}개가 들어 있습니다. 로고 그림, 엑셀·파워포인트 연동, 한글 전용 기능(쪽 이동 등)은 빠졌습니다.`))];

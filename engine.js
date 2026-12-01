@@ -771,7 +771,7 @@
 
   class Writer {
     constructor(opts) {
-      this.o = Object.assign({ fontMap: DEFAULT_FONT_MAP, mapFonts: true, scale: 1 }, opts || {});
+      this.o = Object.assign({ fontMap: DEFAULT_FONT_MAP, mapFonts: true, scale: 1, cellLine: 1 }, opts || {});
     }
     font(name) {
       let f = name, bold = false;
@@ -799,7 +799,9 @@
       if (pp.tabs) x += '<w:tabs>' + pp.tabs.map(t => `<w:tab w:val="${t.align || 'left'}" w:leader="${t.leader || 'none'}" w:pos="${t.pos}"/>`).join('') + '</w:tabs>';
       if (pp.shade) x += `<w:shd w:val="clear" w:color="auto" w:fill="${hex(pp.shade)}"/>`;
       x += '<w:snapToGrid w:val="0"/>';
-      const line = Math.max(1, Math.round(240 * (pp.line || 160) / 100 / 1.25));
+      let line = Math.max(1, Math.round(240 * (pp.line || 160) / 100 / 1.25));
+      // 표 칸 안: 한글보다 Word가 줄 아래 여백을 크게 잡아서, 기본은 1줄 간격으로 줄인다
+      if (inCell && this.o.cellLine) line = Math.min(line, Math.round(240 * this.o.cellLine));
       x += `<w:spacing w:before="${Math.round((pp.before || 0) * 20)}" w:after="${Math.round((pp.after || 0) * 20)}" w:line="${line}" w:lineRule="auto"/>`;
       const L = Math.round((pp.left || 0) * 20), R = Math.round((pp.right || 0) * 20), I = Math.round((pp.indent || 0) * 20);
       if (I < 0) x += `<w:ind w:left="${L - I}" w:right="${R}" w:hanging="${-I}"/>`;
