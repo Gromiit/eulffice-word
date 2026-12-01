@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>을피스 for Word</title>
+  <link rel="stylesheet" href="taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="engine.js"></script>
+  <script src="apply.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">을</span><span>을피스 <small>for Word</small></span></div>
+    <input id="q" type="search" placeholder="양식 찾기 (예: 시간계획, 명단, 보도자료)" autocomplete="off">
+  </header>
+  <nav id="tabs" class="tabs" role="tablist"></nav>
+  <main id="view"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="taskpane.js"></script>
+</body>
+</html>
